@@ -1,7 +1,17 @@
 {
-  "fill" : {
-    "solid" : "display-p3:0.12000,0.10000,0.40000,1.00000"
-  },
+  "fill-specializations" : [
+    {
+      "value" : {
+        "solid" : "srgb:0.98039,0.95396,0.85583,1.00000"
+      }
+    },
+    {
+      "appearance" : "dark",
+      "value" : {
+        "solid" : "display-p3:0.09284,0.05585,0.03287,1.00000"
+      }
+    }
+  ],
   "groups" : [
     {
       "layers" : [
@@ -10,6 +20,18 @@
             {
               "value" : {
                 "automatic-gradient" : "display-p3:1.00000,0.55000,0.15000,1.00000"
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "automatic-gradient" : "display-p3:0.90738,0.49690,0.13945,0.91642"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "display-p3:1.00000,0.55000,0.15000,1.00000"
               }
             }
           ],
@@ -35,6 +57,18 @@
               "value" : {
                 "automatic-gradient" : "display-p3:1.00000,0.82000,0.25000,1.00000"
               }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "automatic-gradient" : "display-p3:0.89761,0.73581,0.22857,1.00000"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "display-p3:1.00000,0.88036,0.34203,1.00000"
+              }
             }
           ],
           "glass" : true,
@@ -57,7 +91,32 @@
           "fill-specializations" : [
             {
               "value" : {
-                "automatic-gradient" : "display-p3:1.00000,1.00000,1.00000,1.00000"
+                "linear-gradient" : [
+                  "display-p3:1.00000,0.72349,0.57329,1.00000",
+                  "display-p3:1.00000,0.11981,0.00000,1.00000"
+                ],
+                "orientation" : {
+                  "start" : {
+                    "x" : 0.5,
+                    "y" : -0.3939732142857143
+                  },
+                  "stop" : {
+                    "x" : 0.5,
+                    "y" : 4.259725765306122
+                  }
+                }
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "automatic-gradient" : "display-p3:0.90334,0.58463,0.45037,0.86757"
+              }
+            },
+            {
+              "appearance" : "tinted",
+              "value" : {
+                "solid" : "display-p3:1.00000,0.00000,0.00860,1.00000"
               }
             }
           ],
