@@ -1,0 +1,36 @@
+#!/bin/sh
+# Build, sign with Developer ID, notarize, and staple Insomnia.app,
+# then zip it into build/Insomnia.zip for distribution.
+#
+# Reads SIGNING_IDENTITY and NOTARY_PROFILE from .env (see .env.example).
+set -e
+cd "$(dirname "$0")/.."
+
+if [ -f .env ]; then
+    set -a
+    . ./.env
+    set +a
+fi
+
+: "${SIGNING_IDENTITY:?Set SIGNING_IDENTITY in .env (see .env.example)}"
+: "${NOTARY_PROFILE:?Set NOTARY_PROFILE in .env (see .env.example)}"
+
+APP="build/Insomnia.app"
+ZIP="build/Insomnia.zip"
+
+script/build
+
+codesign --force --options runtime --timestamp --sign "$SIGNING_IDENTITY" "$APP"
+codesign --verify --strict --verbose=2 "$APP"
+
+rm -f "$ZIP"
+ditto -c -k --keepParent "$APP" "$ZIP"
+xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
+
+xcrun stapler staple "$APP"
+rm -f "$ZIP"
+ditto -c -k --keepParent "$APP" "$ZIP"
+
+spctl --assess --type execute --verbose "$APP"
+
+echo "Released $ZIP"
