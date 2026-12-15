@@ -1,0 +1,59 @@
+import Foundation
+import Observation
+
+/// Runs and tracks a single `caffeinate` process.
+@MainActor
+@Observable
+public final class Caffeinator {
+    public private(set) var endDate: Date?
+    public private(set) var keepsDisplayOn = false
+
+    private var process: Process?
+
+    public init() {}
+
+    public var isRunning: Bool { process != nil }
+
+    public var processIdentifier: Int32? { process?.processIdentifier }
+
+    public func start(keepDisplayOn: Bool, until endDate: Date? = nil) {
+        stop()
+
+        let duration = endDate.map { max(1, $0.timeIntervalSinceNow) }
+        let command = CaffeinateCommand(
+            keepDisplayOn: keepDisplayOn,
+            duration: duration,
+            watchedProcessID: ProcessInfo.processInfo.processIdentifier
+        )
+
+        let process = Process()
+        process.executableURL = command.executable
+        process.arguments = command.arguments
+        process.terminationHandler = { [weak self] finished in
+            Task { @MainActor in self?.processDidFinish(finished) }
+        }
+
+        do {
+            try process.run()
+        } catch {
+            return
+        }
+
+        self.endDate = endDate
+        self.keepsDisplayOn = keepDisplayOn
+        self.process = process
+    }
+
+    public func stop() {
+        guard let process else { return }
+        self.process = nil
+        endDate = nil
+        process.terminate()
+    }
+
+    private func processDidFinish(_ finished: Process) {
+        guard finished === process else { return }
+        process = nil
+        endDate = nil
+    }
+}
