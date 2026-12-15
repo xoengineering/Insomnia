@@ -29,20 +29,20 @@ struct InsomniaMenu: View {
 
         Menu("Run For") {
             ForEach(durations, id: \.self) { duration in
-                Button(label(for: duration)) { start(.duration(duration)) }
+                Toggle(label(for: duration), isOn: isSelected(.duration(duration)))
             }
         }
 
         Menu("Run Until") {
             ForEach(UpcomingHours(now: now).dates(count: 12), id: \.self) { date in
-                Button(date.formatted(date: .omitted, time: .shortened)) { start(.until(date)) }
+                Toggle(date.formatted(date: .omitted, time: .shortened), isOn: isSelected(.until(date)))
             }
         }
 
         Divider()
 
         Toggle("Keep Display On", isOn: $keepDisplayOn)
-            .onChange(of: keepDisplayOn) { restartIfRunning() }
+            .onChange(of: keepDisplayOn) { caffeinator.changeDisplay(keepDisplayOn: keepDisplayOn) }
 
         Divider()
 
@@ -60,13 +60,11 @@ struct InsomniaMenu: View {
         duration.formatted(.units(allowed: [.hours, .minutes], width: .wide))
     }
 
-    private func start(_ mode: WakeMode) {
-        caffeinator.start(keepDisplayOn: keepDisplayOn, mode: mode)
-    }
-
-    private func restartIfRunning() {
-        guard caffeinator.isRunning else { return }
-        let mode = caffeinator.endDate.map(WakeMode.until) ?? .indefinitely
-        caffeinator.start(keepDisplayOn: keepDisplayOn, mode: mode)
+    /// Checked while `mode` is running. Choosing it (again) starts a fresh session in that mode.
+    private func isSelected(_ mode: WakeMode) -> Binding<Bool> {
+        Binding(
+            get: { caffeinator.mode == mode },
+            set: { _ in caffeinator.start(keepDisplayOn: keepDisplayOn, mode: mode) }
+        )
     }
 }

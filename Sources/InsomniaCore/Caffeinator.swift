@@ -7,6 +7,7 @@ import Observation
 public final class Caffeinator {
     public private(set) var endDate: Date?
     public private(set) var keepsDisplayOn = false
+    public private(set) var mode: WakeMode?
 
     private var process: Process?
 
@@ -17,9 +18,27 @@ public final class Caffeinator {
     public var processIdentifier: Int32? { process?.processIdentifier }
 
     public func start(keepDisplayOn: Bool, mode: WakeMode = .indefinitely) {
+        let endDate = mode.endDate(from: .now)
+        launch(keepDisplayOn: keepDisplayOn, mode: mode, endDate: endDate)
+    }
+
+    /// Restarts the running session with a new display setting, keeping its mode and end date.
+    public func changeDisplay(keepDisplayOn: Bool) {
+        guard let mode else { return }
+        launch(keepDisplayOn: keepDisplayOn, mode: mode, endDate: endDate)
+    }
+
+    public func stop() {
+        guard let process else { return }
+        self.process = nil
+        endDate = nil
+        mode = nil
+        process.terminate()
+    }
+
+    private func launch(keepDisplayOn: Bool, mode: WakeMode, endDate: Date?) {
         stop()
 
-        let endDate = mode.endDate(from: .now)
         let duration = endDate.map { max(1, $0.timeIntervalSinceNow) }
         let command = CaffeinateCommand(
             keepDisplayOn: keepDisplayOn,
@@ -42,19 +61,14 @@ public final class Caffeinator {
 
         self.endDate = endDate
         self.keepsDisplayOn = keepDisplayOn
+        self.mode = mode
         self.process = process
-    }
-
-    public func stop() {
-        guard let process else { return }
-        self.process = nil
-        endDate = nil
-        process.terminate()
     }
 
     private func processDidFinish(_ finished: Process) {
         guard finished === process else { return }
         process = nil
         endDate = nil
+        mode = nil
     }
 }
