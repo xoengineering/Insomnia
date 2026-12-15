@@ -9,3 +9,7 @@
 - Checkmark on the active Run For / Run Until choice
 - SF Symbol icons on menu items, filled/alternate variants while active
 - Toggling Keep Display On mid-session keeps the session's original end time
+
+### Changed
+
+- Require macOS 27

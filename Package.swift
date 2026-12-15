@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "Insomnia",
     platforms: [
-        .macOS(.v15)
+        .macOS(.v27)
     ],
     targets: [
         .target(

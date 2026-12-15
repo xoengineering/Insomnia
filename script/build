@@ -16,7 +16,7 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 xcrun actool Resources/Assets.xcassets \
     --compile "$APP/Contents/Resources" \
     --platform macosx \
-    --minimum-deployment-target 15.0 \
+    --minimum-deployment-target 27.0 \
     --output-partial-info-plist build/assets-info.plist \
     --output-format human-readable-text \
     --errors --warnings
