@@ -22,18 +22,18 @@ struct InsomniaMenu: View {
         Divider()
 
         if caffeinator.isRunning {
-            Button("Stop") { caffeinator.stop() }
+            Button("Stop", systemImage: "pause") { caffeinator.stop() }
         } else {
-            Button("Start") { caffeinator.start(keepDisplayOn: keepDisplayOn) }
+            Button("Start", systemImage: "play") { caffeinator.start(keepDisplayOn: keepDisplayOn) }
         }
 
-        Menu("Run For") {
+        Menu("Run For", systemImage: isRunningFor ? "alarm.fill" : "alarm") {
             ForEach(durations, id: \.self) { duration in
                 Toggle(label(for: duration), isOn: isSelected(.duration(duration)))
             }
         }
 
-        Menu("Run Until") {
+        Menu("Run Until", systemImage: isRunningUntil ? "gauge.with.needle.fill" : "timer") {
             ForEach(UpcomingHours(now: now).dates(count: 12), id: \.self) { date in
                 Toggle(date.formatted(date: .omitted, time: .shortened), isOn: isSelected(.until(date)))
             }
@@ -41,7 +41,7 @@ struct InsomniaMenu: View {
 
         Divider()
 
-        Toggle("Keep Display On", isOn: $keepDisplayOn)
+        Toggle("Keep Display On", systemImage: keepDisplayOn ? "play.display" : "display", isOn: $keepDisplayOn)
             .onChange(of: keepDisplayOn) { caffeinator.changeDisplay(keepDisplayOn: keepDisplayOn) }
 
         Divider()
@@ -54,6 +54,16 @@ struct InsomniaMenu: View {
         guard caffeinator.isRunning else { return "Sleeping normally" }
         guard let endDate = caffeinator.endDate else { return "Awake indefinitely" }
         return "Awake until \(endDate.formatted(date: .omitted, time: .shortened))"
+    }
+
+    private var isRunningFor: Bool {
+        guard case .duration = caffeinator.mode else { return false }
+        return true
+    }
+
+    private var isRunningUntil: Bool {
+        guard case .until = caffeinator.mode else { return false }
+        return true
     }
 
     private func label(for duration: Duration) -> String {
