@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Menu item icons missing since targeting macOS 27
+
 ## [1.0.0] - 2026-12-15
 
 ### Added
