@@ -31,7 +31,7 @@ import Testing
         let caffeinator = Caffeinator()
         let endDate = Date.now.addingTimeInterval(1)
 
-        caffeinator.start(keepDisplayOn: false, until: endDate)
+        caffeinator.start(keepDisplayOn: false, mode: .until(endDate))
 
         #expect(caffeinator.isRunning)
         #expect(caffeinator.endDate == endDate)

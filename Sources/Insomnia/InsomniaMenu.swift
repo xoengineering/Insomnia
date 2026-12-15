@@ -29,13 +29,13 @@ struct InsomniaMenu: View {
 
         Menu("Run For") {
             ForEach(durations, id: \.self) { duration in
-                Button(label(for: duration)) { start(until: .now.addingTimeInterval(seconds(of: duration))) }
+                Button(label(for: duration)) { start(.duration(duration)) }
             }
         }
 
         Menu("Run Until") {
             ForEach(UpcomingHours(now: now).dates(count: 12), id: \.self) { date in
-                Button(date.formatted(date: .omitted, time: .shortened)) { start(until: date) }
+                Button(date.formatted(date: .omitted, time: .shortened)) { start(.until(date)) }
             }
         }
 
@@ -60,16 +60,13 @@ struct InsomniaMenu: View {
         duration.formatted(.units(allowed: [.hours, .minutes], width: .wide))
     }
 
-    private func seconds(of duration: Duration) -> TimeInterval {
-        TimeInterval(duration.components.seconds)
-    }
-
-    private func start(until endDate: Date) {
-        caffeinator.start(keepDisplayOn: keepDisplayOn, until: endDate)
+    private func start(_ mode: WakeMode) {
+        caffeinator.start(keepDisplayOn: keepDisplayOn, mode: mode)
     }
 
     private func restartIfRunning() {
         guard caffeinator.isRunning else { return }
-        caffeinator.start(keepDisplayOn: keepDisplayOn, until: caffeinator.endDate)
+        let mode = caffeinator.endDate.map(WakeMode.until) ?? .indefinitely
+        caffeinator.start(keepDisplayOn: keepDisplayOn, mode: mode)
     }
 }

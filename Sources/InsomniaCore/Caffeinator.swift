@@ -16,9 +16,10 @@ public final class Caffeinator {
 
     public var processIdentifier: Int32? { process?.processIdentifier }
 
-    public func start(keepDisplayOn: Bool, until endDate: Date? = nil) {
+    public func start(keepDisplayOn: Bool, mode: WakeMode = .indefinitely) {
         stop()
 
+        let endDate = mode.endDate(from: .now)
         let duration = endDate.map { max(1, $0.timeIntervalSinceNow) }
         let command = CaffeinateCommand(
             keepDisplayOn: keepDisplayOn,
