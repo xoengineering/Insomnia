@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-15
+
 ### Added
 
 - Menu bar app wrapping `caffeinate` with Start/Stop, Run For, Run Until, and Keep Display On
