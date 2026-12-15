@@ -2,7 +2,9 @@
 
 A simple macOS menu bar app for `caffeinate`
 
-![sunrise](icon.svg)
+|                                 |                                |
+| ------------------------------- | ------------------------------ |
+| ![sunrise](docs/icon-light.png) | ![sunrise](docs/icon-dark.png) |
 
 - ⏯️ **Start** — stay awake until you stop it
 - ⏲️ **Run For** — 15 minutes up to 8 hours
@@ -11,9 +13,9 @@ A simple macOS menu bar app for `caffeinate`
 
 ## Screenshots
 
-| Start                                 | Stop                                     |
-| ------------------------------------- | ---------------------------------------- |
-| ![Screenshot running](docs/start.png) | ![Screenshot not running](docs/stop.png) |
+|                                                  |                                                     |                                                 |
+| ------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------- |
+| ![Screenshot running](docs/screenshot-start.png) | ![Screenshot not running](docs/screenshot-stop.png) | ![Contact support](docs/screenshot-support.png) |
 
 ---
 
