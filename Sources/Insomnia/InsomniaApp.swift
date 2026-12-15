@@ -10,7 +10,7 @@ struct InsomniaApp: App {
         MenuBarExtra {
             InsomniaMenu(caffeinator: caffeinator, now: clock.now)
         } label: {
-            Image(systemName: caffeinator.isRunning ? "sun.horizon.fill" : "sun.horizon")
+            Image(caffeinator.isRunning ? "SunHorizonFill" : "SunHorizon")
         }
     }
 }

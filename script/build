@@ -10,9 +10,16 @@ swift build --configuration "$CONFIGURATION"
 BINARY_DIRECTORY="$(swift build --configuration "$CONFIGURATION" --show-bin-path)"
 
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BINARY_DIRECTORY/Insomnia" "$APP/Contents/MacOS/Insomnia"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
+xcrun actool Resources/Assets.xcassets \
+    --compile "$APP/Contents/Resources" \
+    --platform macosx \
+    --minimum-deployment-target 15.0 \
+    --output-partial-info-plist build/assets-info.plist \
+    --output-format human-readable-text \
+    --errors --warnings
 codesign --force --sign - "$APP"
 
 echo "Built $APP"
