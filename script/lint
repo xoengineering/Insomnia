@@ -1,0 +1,6 @@
+#!/bin/sh
+# Check formatting (swift format) and style (SwiftLint).
+set -e
+cd "$(dirname "$0")/.."
+swift format lint --strict --recursive Package.swift Sources Tests
+swiftlint lint --strict --quiet
