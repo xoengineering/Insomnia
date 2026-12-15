@@ -1,14 +1,21 @@
-# Insomnia
+# 🌅 Insomnia
 
-A dead simple macOS menu bar app for `caffeinate`.
+A simple macOS menu bar app for `caffeinate`
 
-- **Start** — stay awake until you stop it
-- **Run For** — 15 minutes up to 8 hours
-- **Run Until** — any of the next 12 whole hours
-- **Keep Display On** — adds `-d` (display stays on, not just the system)
+![sunrise](icon.svg)
 
-The menu bar icon is a sunrise: outlined when idle, filled while awake.
-`caffeinate` watches Insomnia's process (`-w`), so quitting the app ends the session.
+- ⏯️ **Start** — stay awake until you stop it
+- ⏲️ **Run For** — 15 minutes up to 8 hours
+- ⏱️ **Run Until** — any of the next 12 whole hours
+- 🖥️ **Keep Display On** — adds `-d` (display stays on, not just the system)
+
+## Screenshots
+
+| Start                                 | Stop                                     |
+| ------------------------------------- | ---------------------------------------- |
+| ![Screenshot running](docs/start.png) | ![Screenshot not running](docs/stop.png) |
+
+---
 
 ## Development
 
@@ -19,3 +26,13 @@ script/lint     # swift format lint + SwiftLint
 script/build    # build/Insomnia.app
 script/run      # build and launch
 ```
+
+## License
+
+[Public Domain, CC0.](LICENSE.md)
+
+Your heart is as free as the air you breathe.
+The ground you stand on is liberated territory.
+
+In legal text, Insomnia is dedicated to the public domain using
+[Creative Commons — CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0).
