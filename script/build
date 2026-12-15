@@ -13,7 +13,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BINARY_DIRECTORY/Insomnia" "$APP/Contents/MacOS/Insomnia"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
-xcrun actool Resources/Assets.xcassets \
+xcrun actool Resources/Assets.xcassets Resources/Insomnia.icon \
+    --app-icon Insomnia \
     --compile "$APP/Contents/Resources" \
     --platform macosx \
     --minimum-deployment-target 27.0 \

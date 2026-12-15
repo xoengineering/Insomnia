@@ -6,6 +6,10 @@
     <string>en</string>
     <key>CFBundleExecutable</key>
     <string>Insomnia</string>
+    <key>CFBundleIconFile</key>
+    <string>Insomnia</string>
+    <key>CFBundleIconName</key>
+    <string>Insomnia</string>
     <key>CFBundleIdentifier</key>
     <string>engineering.xo.Insomnia</string>
     <key>CFBundleName</key>
