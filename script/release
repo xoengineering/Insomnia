@@ -8,20 +8,20 @@
 #   script/release            # check, confirm, then push, tag, and publish
 #   script/release --dry-run  # check and show what would be published
 
-require "bundler/inline"
+require 'bundler/inline'
 
 gemfile do
-  source "https://rubygems.org"
-  gem "commonmarker", "~> 3.0"
+  source 'https://rubygems.org'
+  gem 'commonmarker', '~> 3.0'
 end
 
-require "open3"
-require "tmpdir"
+require 'open3'
+require 'tmpdir'
 
-class Release
-  CHANGELOG  = "CHANGELOG.md"
-  INFO_PLIST = "Resources/Info.plist"
-  ZIP        = "build/Insomnia.zip"
+class Release # rubocop:disable Style/Documentation
+  CHANGELOG  = 'CHANGELOG.md'.freeze
+  INFO_PLIST = 'Resources/Info.plist'.freeze
+  ZIP        = 'build/Insomnia.zip'.freeze
 
   def initialize(dry_run:)
     @dry_run = dry_run
@@ -42,7 +42,7 @@ class Release
     check_zip
 
     if @dry_run
-      puts "Dry run: nothing published."
+      puts 'Dry run: nothing published.'
       return
     end
 
@@ -52,47 +52,49 @@ class Release
 
   private
 
-  def version = @version ||= capture("plutil", "-extract", "CFBundleShortVersionString", "raw", INFO_PLIST)
+  def version = @version ||= capture('plutil', '-extract', 'CFBundleShortVersionString', 'raw', INFO_PLIST)
 
   def tag = "v#{version}"
 
   def check_git
-    branch = capture("git", "branch", "--show-current")
-    fail!("on #{branch}, not main") unless branch == "main"
+    branch = capture('git', 'branch', '--show-current')
+    fail!("on #{branch}, not main") unless branch == 'main'
 
-    changes = capture("git", "status", "--porcelain", "--untracked-files=no")
-    fail!("uncommitted changes") unless changes.empty?
+    changes = capture('git', 'status', '--porcelain', '--untracked-files=no')
+    fail!('uncommitted changes') unless changes.empty?
 
-    execute("git", "fetch", "--quiet", "origin")
-    fail!("main is behind origin/main") unless succeeds?("git", "merge-base", "--is-ancestor", "origin/main", "HEAD")
+    execute('git', 'fetch', '--quiet', 'origin')
+    fail!('main is behind origin/main') unless succeeds?('git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD')
   end
 
   def check_not_released
-    fail!("#{tag} already tagged locally") if succeeds?("git", "rev-parse", "--quiet", "--verify", "refs/tags/#{tag}")
+    fail!("#{tag} already tagged locally") if succeeds?('git', 'rev-parse', '--quiet', '--verify', "refs/tags/#{tag}")
 
-    remote_tag = capture("git", "ls-remote", "--tags", "origin", "refs/tags/#{tag}")
+    remote_tag = capture('git', 'ls-remote', '--tags', 'origin', "refs/tags/#{tag}")
     fail!("#{tag} already tagged on origin") unless remote_tag.empty?
 
-    fail!("#{tag} already has a GitHub release") if succeeds?("gh", "release", "view", tag)
+    fail!("#{tag} already has a GitHub release") if succeeds?('gh', 'release', 'view', tag)
   end
 
   def check_zip
     fail!("#{ZIP} not found; run script/package first") unless File.exist?(ZIP)
 
     Dir.mktmpdir do |directory|
-      execute("ditto", "-x", "-k", ZIP, directory)
-      app = File.join(directory, "Insomnia.app")
-      zip_plist = File.join(app, "Contents/Info.plist")
+      execute('ditto', '-x', '-k', ZIP, directory)
+      app = File.join(directory, 'Insomnia.app')
+      zip_plist = File.join(app, 'Contents/Info.plist')
 
-      zip_version = capture("plutil", "-extract", "CFBundleShortVersionString", "raw", zip_plist)
+      zip_version = capture('plutil', '-extract', 'CFBundleShortVersionString', 'raw', zip_plist)
       fail!("#{ZIP} is version #{zip_version}, Info.plist is #{version}; run script/package") unless zip_version == version
 
-      fail!("#{ZIP} is not notarized and stapled; run script/package") unless succeeds?("xcrun", "stapler", "validate", app)
+      unless succeeds?('xcrun', 'stapler', 'validate', app)
+        fail!("#{ZIP} is not notarized and stapled; run script/package")
+      end
     end
   end
 
   # The body of the "## [<version>] - <date>" section, up to the next "##" heading.
-  def release_notes
+  def release_notes # rubocop:disable Metrics
     document = Commonmarker.parse(File.read(CHANGELOG))
     sections = document.each.slice_before { section_heading?(it) }
     section = sections.find { section_heading?(it.first) && heading_text(it.first).start_with?("[#{version}]") }
@@ -113,27 +115,27 @@ class Release
 
   def confirm!
     print "Push main, tag #{tag}, and publish the GitHub release? [y/N] "
-    fail!("cancelled") unless $stdin.gets&.strip&.downcase == "y"
+    fail!('cancelled') unless $stdin.gets&.strip&.downcase == 'y'
   end
 
   def publish(notes:)
-    execute("git", "push", "origin", "main")
-    execute("git", "tag", "--annotate", tag, "--message", "Insomnia #{version}")
-    execute("git", "push", "origin", tag)
+    execute('git', 'push', 'origin', 'main')
+    execute('git', 'tag', '--annotate', tag, '--message', "Insomnia #{version}")
+    execute('git', 'push', 'origin', tag)
 
     Dir.mktmpdir do |directory|
-      notes_file = File.join(directory, "notes.md")
+      notes_file = File.join(directory, 'notes.md')
       File.write(notes_file, "#{notes}\n")
-      execute("gh",
-              "release",
-              "create",
+      execute('gh',
+              'release',
+              'create',
               tag,
               ZIP,
-              "--title",
+              '--title',
               "Insomnia #{version}",
-              "--notes-file",
+              '--notes-file',
               notes_file,
-              "--verify-tag")
+              '--verify-tag')
     end
 
     puts "Published #{tag}"
@@ -152,5 +154,5 @@ class Release
   def fail!(message) = abort("release: #{message}")
 end
 
-Dir.chdir(File.expand_path("..", __dir__))
-Release.new(dry_run: ARGV.include?("--dry-run")).run
+Dir.chdir(File.expand_path('..', __dir__))
+Release.new(dry_run: ARGV.include?('--dry-run')).run
