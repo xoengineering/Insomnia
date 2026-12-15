@@ -10,6 +10,7 @@
 - SF Symbol icons on menu items, filled/alternate variants while active
 - Toggling Keep Display On mid-session keeps the session's original end time
 - App icon (Icon Composer) with light, dark, and tinted variants
+- Version and Support (GitHub repo) menu items
 
 ### Changed
 

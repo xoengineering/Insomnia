@@ -7,6 +7,9 @@ struct InsomniaMenu: View {
 
     @AppStorage("keepDisplayOn") private var keepDisplayOn = false
 
+    private let supportURL = URL(string: "https://github.com/xoengineering/Insomnia")!
+    private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
+
     private let durations: [Duration] = [
         .seconds(15 * 60),
         .seconds(30 * 60),
@@ -43,6 +46,11 @@ struct InsomniaMenu: View {
 
         Toggle("Keep Display On", systemImage: keepDisplayOn ? "play.display" : "display", isOn: $keepDisplayOn)
             .onChange(of: keepDisplayOn) { caffeinator.changeDisplay(keepDisplayOn: keepDisplayOn) }
+
+        Divider()
+
+        Text("Version \(version)")
+        Link("Support", destination: supportURL)
 
         Divider()
 
