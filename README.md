@@ -29,6 +29,13 @@ script/build    # build/Insomnia.app
 script/run      # build and launch
 ```
 
+### Releasing
+
+1. Copy `.env.example` to `.env` and fill in your signing identity and notarytool profile.
+2. Bump `CFBundleShortVersionString` in `Resources/Info.plist` and add a dated `## [x.y.z] - YYYY-MM-DD` section to `CHANGELOG.md`.
+3. `script/package` — build, sign, notarize, and staple `build/Insomnia.zip`. Test that zip.
+4. `script/release` — check, confirm, then push `main`, tag `vx.y.z`, and publish a GitHub release with the zip and changelog notes. Refuses versions that are already tagged or released. `--dry-run` checks without publishing.
+
 ## License
 
 [Public Domain, CC0.](LICENSE.md)
